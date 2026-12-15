@@ -72,10 +72,10 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#0c1320f5;border-top:1px s
   <div class="eyebrow">APP INFORMATION</div>
   <h3>STRIDE version</h3>
   <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-    <strong style="font-size:22px;letter-spacing:.02em">2.2.1</strong>
+    <strong style="font-size:22px;letter-spacing:.02em">2.2.2</strong>
     <span class="tag done">CURRENT BUILD</span>
   </div>
-  <p class="muted" style="font-size:12px;margin-bottom:0">Build date: December 14, 2026 · Release 2.2.1</p>
+  <p class="muted" style="font-size:12px;margin-bottom:0">Build date: December 14, 2026 · Release 2.2.2</p>
 </div>
 </section>
 </main>
@@ -146,6 +146,6 @@ $('enableNotifications').onclick=enableNotify;$('reminderBtn').onclick=()=>{docu
 let lastNotice='';setInterval(()=>{if(Notification.permission!=='granted')return;let now=new Date(),t=db.settings.reminderTime||'12:00',target=t.split(':').map(Number);if(now.getHours()===target[0]&&now.getMinutes()===target[1]){let stamp=iso(now);if(lastNotice!==stamp){lastNotice=stamp;let p=planFor(stamp);new Notification('STRIDE · Today’s workout',{body:p.title+' — open your training dashboard for the full session.'})}}},30000);
 $('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stride-workout-backup.json';a.click();URL.revokeObjectURL(a.href)};
 $('resetData').onclick=()=>{if(confirm('Clear all workout logs and run history on this device?')){localStorage.removeItem(key);db={logs:{},runs:[],settings:{weeklyTarget:15,reminderTime:'12:00'}};save();renderToday();renderCalendar()}};
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker'in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});});}
 renderToday();renderCalendar();
 </script></body></html>
