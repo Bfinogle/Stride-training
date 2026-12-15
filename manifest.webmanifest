@@ -1,0 +1,9 @@
+{
+  "name": "STRIDE Training HQ",
+  "short_name": "STRIDE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "icons": []
+}

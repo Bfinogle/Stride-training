@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d16"><link rel="manifest" href="manifest.webmanifest">
+<title>STRIDE — Training HQ</title>
+<style>
+:root{--bg:#090d16;--panel:#121a28;--panel2:#182335;--line:#26354a;--muted:#8fa1b8;--text:#f4f7fb;--lime:#b7f34a;--blue:#65b8ff;--orange:#ffb45e;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1b3046 0,transparent 40%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:88px}
+header{padding:22px 18px 12px;max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:13px;letter-spacing:3px;font-weight:900;color:var(--lime)}h1{font-size:26px;margin:5px 0 0;letter-spacing:-.8px}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+main{max-width:900px;margin:auto;padding:8px 14px}.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:linear-gradient(145deg,var(--panel),#101725);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px;box-shadow:0 8px 24px #0003}.eyebrow{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.metric{font-size:27px;font-weight:850;letter-spacing:-1px;margin:5px 0}.muted{color:var(--muted)}.lime{color:var(--lime)}.blue{color:var(--blue)}.orange{color:var(--orange)}
+button,input,select{font:inherit}button{background:var(--lime);color:#11190a;border:0;border-radius:11px;padding:11px 14px;font-weight:800;cursor:pointer}button.secondary{background:#233147;color:var(--text);border:1px solid #354761}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);padding:8px 10px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:#090d16ed;z-index:4}.tabs button{white-space:nowrap;background:#172234;color:#9fb0c5;border:1px solid var(--line);padding:9px 12px}.tabs button.active{background:var(--lime);color:#11190a;border-color:var(--lime)}
+.section{display:none}.section.active{display:block}.workhead{display:flex;justify-content:space-between;align-items:center}.tag{font-size:10px;padding:5px 8px;border-radius:30px;background:#24344a;color:#b8c9dd;font-weight:800}.tag.done{background:#263b1c;color:var(--lime)}
+.item{padding:12px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.itemtop{display:flex;gap:10px;align-items:flex-start}.itemtop input[type=checkbox]{accent-color:var(--lime);width:19px;height:19px;margin-top:2px}.itemname{font-weight:750;flex:1}.detail{font-size:12px;color:var(--muted);margin:4px 0 0 29px}
+input,select{width:100%;background:#0b1320;color:var(--text);border:1px solid #34445a;border-radius:9px;padding:10px;min-width:0}label{font-size:11px;color:var(--muted);display:block;margin-bottom:5px}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 0 29px}.fields.two{grid-template-columns:repeat(2,1fr)}.smallbtn{padding:7px 9px;font-size:12px}.progress{height:7px;background:#27364b;border-radius:10px;overflow:hidden;margin:9px 0}.progress span{display:block;height:100%;background:var(--lime);width:0}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{background:#111b2a;border:1px solid var(--line);border-radius:10px;min-height:63px;padding:6px 3px;text-align:center;cursor:pointer}.day.today{border-color:var(--lime)}.day.selected{background:#263a22;border-color:var(--lime)}.day .n{font-size:12px;font-weight:800}.dot{width:5px;height:5px;border-radius:50%;background:var(--blue);display:inline-block;margin:4px 2px 0}.day small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0c1320f5;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}nav button{background:transparent;color:var(--muted);padding:6px 8px;font-size:11px}nav button.active{color:var(--lime)}
+.note{background:#1b2b20;border:1px solid #405b2e;color:#d8f5b6;border-radius:12px;padding:12px;font-size:13px}.motivate{background:#18283b;border:1px solid #2d4c6a;color:#d5eaff;border-radius:12px;padding:12px;font-size:13px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}main{padding:10px 22px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">STRIDE / TRAINING HQ</div><h1>Earn your miles.</h1><div class="sub">HALF MARATHON → MARATHON BUILD</div></div><button class="secondary" id="reminderBtn">🔔 Reminders</button></header>
+<main>
+<div class="tabs">
+<button class="active" data-tab="today">Today</button><button data-tab="calendar">Calendar</button><button data-tab="stats">Progress</button><button data-tab="history">History</button><button data-tab="settings">Settings</button>
+</div>
+<section id="today" class="section active">
+<div class="row between" style="margin:8px 2px 12px"><div><div class="eyebrow" id="todayLabel">TODAY'S SESSION</div><h2 id="dateTitle" style="margin:4px 0">—</h2></div><span class="tag" id="dayType">TRAINING DAY</span></div>
+<div class="grid">
+<div class="card"><div class="eyebrow">MONTHLY MILEAGE</div><div class="metric" id="monthMiles">0.0 <small style="font-size:12px">mi</small></div><div class="muted" style="font-size:11px">Logged this month</div></div>
+<div class="card"><div class="eyebrow">AVERAGE PACE</div><div class="metric" id="avgPace">—</div><div class="muted" style="font-size:11px">Per mile · all logged runs</div></div>
+<div class="card"><div class="eyebrow">THIS WEEK</div><div class="metric" id="weekMiles">0.0 <small style="font-size:12px">mi</small></div><div class="muted" style="font-size:11px">Mileage logged</div></div>
+<div class="card"><div class="eyebrow">WORKOUT SCORE</div><div class="metric" id="score">0%</div><div class="muted" style="font-size:11px">Today's checklist</div></div>
+</div>
+<div class="card">
+<div class="workhead"><div><div class="eyebrow">YOUR PLAN</div><h3 id="planTitle" style="margin:4px 0">Loading…</h3></div><span class="tag" id="planTag">TODAY</span></div>
+<div id="workoutList"></div><div class="progress"><span id="dayProgress"></span></div><div class="muted" id="progressText" style="font-size:11px">0 of 0 completed</div>
+</div>
+<div class="card">
+<div class="eyebrow">RUN LOG</div><h3 style="margin:5px 0 12px">Record today's run</h3>
+<div class="grid"><div><label>Mileage (mi)</label><input id="milesInput" type="number" step=".01" min="0" placeholder="e.g. 3.25"></div><div><label>Duration (HH:MM:SS or MM:SS)</label><input id="durationInput" placeholder="e.g. 34:20"></div></div>
+<div class="row" style="margin-top:10px"><div style="flex:1"><label>Average pace (min/mi)</label><input id="paceInput" placeholder="auto-calculated"></div><button id="saveRun">Save run</button></div><div class="muted" style="font-size:11px;margin-top:8px">Enter mileage and duration; pace calculates automatically. You can also enter pace directly.</div>
+</div>
+<div id="encouragement" class="motivate">Small steps add up. Log what you can today.</div>
+</section>
+<section id="calendar" class="section">
+<div class="card"><div class="row between"><button class="secondary" id="prevMonth">‹</button><h3 id="monthTitle" style="margin:0">Month</h3><button class="secondary" id="nextMonth">›</button></div><div class="calendar" id="calendarGrid" style="margin-top:14px"></div></div>
+<div class="card"><div class="eyebrow">SELECTED DAY</div><h3 id="selectedDateTitle">—</h3><div id="selectedDayInfo" class="muted">Tap a date to view its workout.</div><button id="openSelected" class="secondary" style="margin-top:12px">Open workout</button></div>
+</section>
+<section id="stats" class="section">
+<div class="grid">
+<div class="card"><div class="eyebrow">TOTAL DISTANCE</div><div class="metric" id="allMiles">0.0 mi</div></div>
+<div class="card"><div class="eyebrow">AVERAGE PACE</div><div class="metric" id="allPace">—</div></div>
+<div class="card"><div class="eyebrow">RUNS LOGGED</div><div class="metric" id="runCount">0</div></div>
+<div class="card"><div class="eyebrow">WORKOUT DAYS</div><div class="metric" id="doneDays">0</div></div>
+</div>
+<div class="card"><div class="eyebrow">RACE COUNTDOWNS</div><div class="row between"><b>Half Marathon · July 17, 2027</b><b class="lime" id="halfDays">—</b></div><div class="row between" style="margin-top:14px"><b>Marathon · January 9, 2028</b><b class="blue" id="fullDays">—</b></div></div>
+<div class="card"><div class="eyebrow">MILEAGE BY MONTH</div><div id="monthlyBars"></div></div>
+<div class="card"><div class="eyebrow">STRENGTH PROGRESSION</div><div class="muted" style="font-size:12px;margin-bottom:8px">Latest logged weight for each exercise.</div><div id="strengthHistory"></div></div>
+</section>
+<section id="history" class="section"><div class="card"><div class="eyebrow">TRAINING LOG</div><h3>Recent activity</h3><div id="historyTable"></div></div></section>
+<section id="settings" class="section">
+<div class="card"><div class="eyebrow">REMINDER SETTINGS</div><h3>Noon workout reminder</h3><p class="muted" style="font-size:13px">Enable notifications and keep this app installed. This starter version can remind you while the app is open; reliable scheduled delivery when it is closed needs hosted push-notification support.</p><button id="enableNotifications">Enable notifications</button><div id="notifyStatus" class="muted" style="font-size:12px;margin-top:9px"></div></div>
+<div class="card"><div class="eyebrow">TRAINING PREFERENCES</div><label>Weekly target mileage (edit as plan progresses)</label><input id="weeklyTarget" type="number" min="1" step=".5" value="15"><label style="margin-top:12px">Reminder time</label><input id="reminderTime" type="time" value="12:00"><button id="saveSettings" style="margin-top:12px">Save settings</button></div>
+<div class="card"><div class="eyebrow">DATA</div><p class="muted" style="font-size:12px">Your logs are stored on this device/browser. Export a backup before switching devices.</p><button class="secondary" id="exportData">Export workout data</button><button class="ghost" id="resetData" style="margin-left:6px">Reset demo data</button></div>
+</section>
+</main>
+<nav><button class="active" data-tab="today">◉<br>Today</button><button data-tab="calendar">▦<br>Calendar</button><button data-tab="stats">↗<br>Progress</button><button data-tab="history">☷<br>History</button><button data-tab="settings">⚙<br>Settings</button></nav>
+<script>
+const $=id=>document.getElementById(id), iso=d=>{let x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const today=new Date(); let selected=iso(today), calDate=new Date(today.getFullYear(),today.getMonth(),1);
+const key='stride-training-v1'; let db=JSON.parse(localStorage.getItem(key)||'{}'); db.logs??={};db.runs??=[];db.settings??={weeklyTarget:15,reminderTime:'12:00'};
+function save(){localStorage.setItem(key,JSON.stringify(db))}
+const strength={
+ A:[['Goblet squat','3 × 8–12','44'],['Dumbbell floor press','3 × 8–12','33'],['One-arm dumbbell row','3 × 10 each','33'],['Glute bridge','3 × 12–15','bodyweight'],['Calf raises','3 × 15','bodyweight']],
+ B:[['Reverse lunge','3 × 8 each','bodyweight / dumbbells'],['Dumbbell shoulder press','3 × 8–10','comfortable'],['Bird dog','3 × 10 each','bodyweight'],['Lateral band walk','2 × 12 each','band'],['Single-leg balance','2 × 30 sec','bodyweight']],
+ C:[['Dumbbell Romanian deadlift*','2 × 8–10','light / controlled'],['Incline or floor press','3 × 10','comfortable'],['Dumbbell row','3 × 10','comfortable'],['Glute bridge','3 × 12','bodyweight'],['Calf raises','3 × 15','bodyweight']]
+};
+const core=[['Dead bug','2 × 10 each'],['Front plank','3 × 20–30 sec'],['Side plank','2 × 20 sec each']];
+const support=[['Dynamic warm-up','5–8 min'],['Calf raises','2 × 12'],['Glute bridges','2 × 12'],['Bird dogs','2 × 8 each'],['Single-leg balance','2 × 30 sec']];
+const stretches=[['Calf stretch','30 sec each'],['Standing quad stretch','30 sec each'],['Hip flexor stretch','30 sec each'],['Hamstring stretch','30 sec each'],['Figure-four glute stretch','30 sec each']];
+function planFor(s){let d=new Date(s+'T12:00:00'),w=d.getDay();let run=(w===1||w===2||w===3||w===4||w===6);let strengthDay=({1:'A',3:'B',5:'C'})[w]||null;
+let runMiles= w===6?null:w===3?1.5:w===4?2.5:w===1?2.5:w===2?2.5:null;
+let items=[];
+if(run){items.push({id:'run',name:w===6?'Long easy run':w===3?'Recovery jog':'Easy run',detail:runMiles?`${runMiles} mi · conversational effort`:'Distance per current long-run progression',type:'run'});items.push({id:'warm',name:'Dynamic warm-up',detail:'5–8 minutes before running',type:'check'});}
+if(strengthDay) strength[strengthDay].forEach((e,i)=>items.push({id:`str${strengthDay}${i}`,name:e[0],detail:`${e[1]} · suggested starting load: ${e[2]}`,type:'strength',defaultWeight:e[2]}));
+if(run||strengthDay){core.forEach((e,i)=>items.push({id:'core'+i,name:e[0],detail:e[1],type:'check'}));support.slice(1).forEach((e,i)=>items.push({id:'sup'+i,name:e[0],detail:e[1],type:'check'}));}
+if(run){items.push({id:'stretch',name:'Post-workout stretch',detail:'Calves, quads, hip flexors, hamstrings and glutes · 5–8 min',type:'check'});}
+if(w===0)items.push({id:'rest',name:'Full rest day',detail:'Recovery, hydration and gentle movement only',type:'check'});
+if(w===4)items.push({id:'mobility',name:'Mobility session',detail:'10–15 minutes, easy range of motion',type:'check'});
+return {title: w===0?'Recovery day':w===5?'Strength & mobility':w===6?'Long run':w===3?'Recovery run + Strength B': 'Easy run'+(strengthDay?' + Strength '+strengthDay:''),items,runMiles,strengthDay};}
+function logFor(s){return db.logs[s]??(db.logs[s]={checks:{},weights:{},sets:{},reps:{}})}
+function renderToday(){let d=new Date(selected+'T12:00:00'),p=planFor(selected),log=logFor(selected);$('dateTitle').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('planTitle').textContent=p.title;$('dayType').textContent=p.runMiles?'RUN + TRAIN':p.strengthDay?'STRENGTH':'RECOVERY';
+$('workoutList').innerHTML=p.items.map(it=>{let checked=!!log.checks[it.id];if(it.type==='strength')return `<div class="item"><div class="itemtop"><input type="checkbox" data-check="${it.id}" ${checked?'checked':''}><div class="itemname">${it.name}<div class="detail" style="margin:4px 0 0">${it.detail}</div></div><span class="tag ${checked?'done':''}">${checked?'DONE':'LIFT'}</span></div><div class="fields"><div><label>Weight (lb)</label><input data-weight="${it.id}" placeholder="${it.defaultWeight}" value="${log.weights[it.id]??''}"></div><div><label>Sets</label><input data-sets="${it.id}" type="number" min="0" placeholder="3" value="${log.sets[it.id]??''}"></div><div><label>Reps</label><input data-reps="${it.id}" placeholder="8–12" value="${log.reps[it.id]??''}"></div></div></div>`;
+return `<div class="item"><div class="itemtop"><input type="checkbox" data-check="${it.id}" ${checked?'checked':''}><div class="itemname">${it.name}<div class="detail" style="margin:4px 0 0">${it.detail}</div></div><span class="tag ${checked?'done':''}">${checked?'DONE':'TODO'}</span></div></div>`}).join('');
+document.querySelectorAll('[data-check]').forEach(el=>el.onchange=()=>{log.checks[el.dataset.check]=el.checked;save();renderToday()});
+['weight','sets','reps'].forEach(type=>document.querySelectorAll(`[data-${type}]`).forEach(el=>el.onchange=()=>{log[type==='weight'?'weights':type==='sets'?'sets':'reps'][el.dataset[type]]=el.value;save();}));
+let done=p.items.filter(i=>log.checks[i.id]).length;$('dayProgress').style.width=(p.items.length?done/p.items.length*100:0)+'%';$('progressText').textContent=`${done} of ${p.items.length} items completed`;
+let all=Object.values(log.checks).length,complete=all>0&&done===p.items.length;$('encouragement').textContent=complete?'🏆 Full session complete. Strong work — consistency is what gets you to the start line ready.':done?'Good progress. Finish what you can, and remember: a partial session still counts.':'One session at a time. Start where you are and give today a fair shot.';
+$('milesInput').value=log.miles??'';$('durationInput').value=log.duration??'';$('paceInput').value=log.pace??'';renderMetrics();}
+function parseTime(s){if(!s)return 0;let a=s.split(':').map(Number);if(a.some(isNaN))return 0;return a.length===3?a[0]*3600+a[1]*60+a[2]:a.length===2?a[0]*60+a[1]:0}
+function fmtPace(sec){if(!sec)return '—';let m=Math.floor(sec/60),s=Math.round(sec%60);return `${m}:${String(s).padStart(2,'0')}`;}
+function renderMetrics(){let runs=db.runs,allMiles=runs.reduce((a,r)=>a+r.miles,0),sec=runs.reduce((a,r)=>a+r.seconds,0),pace=allMiles?sec/allMiles:0;let now=new Date(selected+'T12:00:00'),month=selected.slice(0,7),weekStart=new Date(now);weekStart.setDate(now.getDate()-((now.getDay()+6)%7));let weekEnd=new Date(weekStart);weekEnd.setDate(weekStart.getDate()+6);
+let mRuns=runs.filter(r=>r.date.startsWith(month)),wRuns=runs.filter(r=>r.date>=iso(weekStart)&&r.date<=iso(weekEnd));$('monthMiles').innerHTML=mRuns.reduce((a,r)=>a+r.miles,0).toFixed(1)+' <small style="font-size:12px">mi</small>';$('avgPace').textContent=fmtPace(mRuns.reduce((a,r)=>a+r.seconds,0)/(mRuns.reduce((a,r)=>a+r.miles,0)||1));$('weekMiles').innerHTML=wRuns.reduce((a,r)=>a+r.miles,0).toFixed(1)+' <small style="font-size:12px">mi</small>';
+$('score').textContent=Math.round((Object.values(logFor(selected).checks).filter(Boolean).length/(planFor(selected).items.length||1))*100)+'%';$('allMiles').textContent=allMiles.toFixed(1)+' mi';$('allPace').textContent=fmtPace(pace);$('runCount').textContent=runs.length;$('doneDays').textContent=Object.values(db.logs).filter(l=>Object.values(l.checks||{}).some(Boolean)).length;
+$('halfDays').textContent=Math.ceil((new Date('2027-07-17')-today)/86400000)+' days';$('fullDays').textContent=Math.ceil((new Date('2028-01-09')-today)/86400000)+' days';
+let months={};runs.forEach(r=>months[r.date.slice(0,7)]=(months[r.date.slice(0,7)]||0)+r.miles);let entries=Object.entries(months).sort().slice(-6),max=Math.max(1,...entries.map(x=>x[1]));$('monthlyBars').innerHTML=entries.length?entries.map(([m,v])=>`<div style="margin:10px 0"><div class="row between"><span>${m}</span><b>${v.toFixed(1)} mi</b></div><div class="progress"><span style="width:${v/max*100}%"></span></div></div>`).join(''):'<div class="muted">Your mileage chart will appear after your first run.</div>';
+let latest={};Object.entries(db.logs).sort().forEach(([date,l])=>Object.entries(l.weights||{}).forEach(([id,wt])=>{if(wt)latest[id]={date,wt}}));$('strengthHistory').innerHTML=Object.keys(latest).length?Object.entries(latest).map(([id,x])=>`<div class="row between item"><span>${id.replace(/^str[A-C]/,'Strength · ')}</span><b class="lime">${x.wt} lb</b></div>`).join(''):'<div class="muted">Record weights in your strength sessions to see progression.</div>';
+}
+$('saveRun').onclick=()=>{let miles=Number($('milesInput').value),duration=$('durationInput').value,seconds=parseTime(duration),paceTxt=$('paceInput').value;if(!miles||miles<=0){alert('Enter mileage greater than zero.');return}if(!seconds&&paceTxt){seconds=miles*parseTime(paceTxt)}if(!seconds){alert('Enter a run duration or pace.');return}let l=logFor(selected);l.miles=miles;l.duration=duration;l.pace=fmtPace(seconds/miles);db.runs=db.runs.filter(r=>r.date!==selected);db.runs.push({date:selected,miles,seconds,pace:fmtPace(seconds/miles)});save();renderToday();};
+function renderCalendar(){let y=calDate.getFullYear(),m=calDate.getMonth();$('monthTitle').textContent=calDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});let first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();let h=['M','T','W','T','F','S','S'].map(x=>`<div class="muted" style="text-align:center;font-size:10px;padding:5px">${x}</div>`).join('');for(let i=0;i<offset;i++)h+='<div></div>';for(let n=1;n<=days;n++){let s=iso(new Date(y,m,n)),p=planFor(s),done=Object.values((db.logs[s]||{}).checks||{}).some(Boolean);h+=`<div class="day ${s===selected?'selected':''} ${s===iso(today)?'today':''}" data-day="${s}"><div class="n">${n}</div><span class="dot" style="background:${p.runMiles!==null?'#65b8ff':p.strengthDay?'#b7f34a':'#65758c'}"></span>${done?'<span class="dot" style="background:#b7f34a"></span>':''}<small>${p.runMiles!==null?'RUN':p.strengthDay?'LIFT':'REST'}</small></div>`}$('calendarGrid').innerHTML=h;document.querySelectorAll('[data-day]').forEach(el=>el.onclick=()=>{selected=el.dataset.day;showSelected();renderCalendar()});showSelected();}
+function showSelected(){let p=planFor(selected);$('selectedDateTitle').textContent=new Date(selected+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('selectedDayInfo').textContent=p.title+' · '+p.items.length+' checklist items';}
+$('openSelected').onclick=()=>{document.querySelector('[data-tab="today"]').click();renderToday()};
+$('prevMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()+1);renderCalendar()};
+function renderHistory(){let rows=db.runs.slice().sort((a,b)=>b.date.localeCompare(a.date));$('historyTable').innerHTML=rows.length?`<table><thead><tr><th>Date</th><th>Miles</th><th>Time</th><th>Pace</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.date}</td><td>${r.miles.toFixed(2)}</td><td>${r.duration||'—'}</td><td>${r.pace}</td></tr>`).join('')}</tbody></table>`:'<div class="muted">No runs logged yet. Your history will build here.</div>'}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===b.dataset.tab));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='calendar')renderCalendar();if(b.dataset.tab==='stats')renderMetrics();if(b.dataset.tab==='history')renderHistory()});
+$('weeklyTarget').value=db.settings.weeklyTarget;$('reminderTime').value=db.settings.reminderTime;
+$('saveSettings').onclick=()=>{db.settings.weeklyTarget=Number($('weeklyTarget').value);db.settings.reminderTime=$('reminderTime').value;save();alert('Settings saved.')};
+async function enableNotify(){if(!('Notification'in window)){alert('Notifications are not supported in this browser.');return}let p=await Notification.requestPermission();$('notifyStatus').textContent=p==='granted'?'Notifications enabled. Keep the app open for the noon reminder in this starter build.':'Notification permission was not granted.'}
+$('enableNotifications').onclick=enableNotify;$('reminderBtn').onclick=()=>{document.querySelector('[data-tab="settings"]').click();enableNotify()};
+let lastNotice='';setInterval(()=>{if(Notification.permission!=='granted')return;let now=new Date(),t=db.settings.reminderTime||'12:00',target=t.split(':').map(Number);if(now.getHours()===target[0]&&now.getMinutes()===target[1]){let stamp=iso(now);if(lastNotice!==stamp){lastNotice=stamp;let p=planFor(stamp);new Notification('STRIDE · Today’s workout',{body:p.title+' — open your training dashboard for the full session.'})}}},30000);
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stride-workout-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('resetData').onclick=()=>{if(confirm('Clear all workout logs and run history on this device?')){localStorage.removeItem(key);db={logs:{},runs:[],settings:{weeklyTarget:15,reminderTime:'12:00'}};save();renderToday();renderCalendar()}};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+renderToday();renderCalendar();
+</script></body></html>
