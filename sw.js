@@ -1,4 +1,4 @@
-const CACHE='stride-v2.3.0';
+const CACHE='stride-v2.3.1';
 const PREFIX='stride-';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE);await self.skipWaiting();})()));
