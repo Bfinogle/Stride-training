@@ -67,6 +67,16 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#0c1320f5;border-top:1px s
 <div class="card"><div class="eyebrow">REMINDER SETTINGS</div><h3>Noon workout reminder</h3><p class="muted" style="font-size:13px">Enable notifications and keep this app installed. This starter version can remind you while the app is open; reliable scheduled delivery when it is closed needs hosted push-notification support.</p><button id="enableNotifications">Enable notifications</button><div id="notifyStatus" class="muted" style="font-size:12px;margin-top:9px"></div></div>
 <div class="card"><div class="eyebrow">TRAINING PREFERENCES</div><label>Weekly target mileage (edit as plan progresses)</label><input id="weeklyTarget" type="number" min="1" step=".5" value="15"><label style="margin-top:12px">Reminder time</label><input id="reminderTime" type="time" value="12:00"><button id="saveSettings" style="margin-top:12px">Save settings</button></div>
 <div class="card"><div class="eyebrow">DATA</div><p class="muted" style="font-size:12px">Your logs are stored on this device/browser. Export a backup before switching devices.</p><button class="secondary" id="exportData">Export workout data</button><button class="ghost" id="resetData" style="margin-left:6px">Reset demo data</button></div>
+
+<div class="card" id="versionCard">
+  <div class="eyebrow">APP INFORMATION</div>
+  <h3>STRIDE version</h3>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <strong style="font-size:22px;letter-spacing:.02em">2.1.0</strong>
+    <span class="tag done">CURRENT BUILD</span>
+  </div>
+  <p class="muted" style="font-size:12px;margin-bottom:0">Build date: December 15, 2026 · Release 2.1.0</p>
+</div>
 </section>
 </main>
 <nav><button class="active" data-tab="today">◉<br>Today</button><button data-tab="calendar">▦<br>Calendar</button><button data-tab="stats">↗<br>Progress</button><button data-tab="history">☷<br>History</button><button data-tab="settings">⚙<br>Settings</button></nav>
